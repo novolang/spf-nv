@@ -145,20 +145,14 @@ fn kind_of(name: Str) -> ?SpfKind
     else
         None
 
-fn is_digit(b: Int) -> Bool
-    b >= '0' and b <= '9'
-
-fn is_alpha(b: Int) -> Bool
-    b >= 'a' and b <= 'z' or b >= 'A' and b <= 'Z'
-
 // A modifier name: ALPHA *( ALPHA / DIGIT / "-" / "_" / "." ).
 fn is_modifier_name(s: Str) -> Bool
     let n = str.len(s)
-    if n == 0 or not is_alpha(str.byte_at_or(s, 0, 0))
+    if n == 0 or not ascii.is_alpha(str.byte_at_or(s, 0, 0))
         return false
     for k in 1..n
         let b = str.byte_at_or(s, k, 0)
-        if not is_alpha(b) and not is_digit(b) and b != '-' and b != '_' and b != '.'
+        if not ascii.is_alpha(b) and not ascii.is_digit(b) and b != '-' and b != '_' and b != '.'
             return false
     true
 
@@ -171,7 +165,7 @@ fn parse_length(text: Str, limit: Int) -> Int
     if n > 1 and str.byte_at_or(text, 0, 0) == '0'
         return -1
     for k in 0..n
-        if not is_digit(str.byte_at_or(text, k, 0))
+        if not ascii.is_digit(str.byte_at_or(text, k, 0))
             return -1
     let v = str.to_int(text) ?? -1
     if v > limit

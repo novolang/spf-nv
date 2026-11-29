@@ -5,6 +5,12 @@ All notable changes to spf-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1 — 2026-11-29
+
+### Changed
+
+- `spfmacro` and `spfrecord` call `ascii.is_digit` and `ascii.is_alpha` in place of their private byte tests. No signature or answer changes. The `novo` floor is `>= 0.26.3`.
+
 ## 0.1.0 — 2026-11-11
 
 First release.

@@ -1,7 +1,7 @@
 [package]
 name        = "spf-nv"
 license     = "Apache-2.0"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "Sender Policy Framework (RFC 7208) with no I/O of its own: the record grammar, the macro expansion of section 7, check_host as a step that hands the caller a DNS question and takes the answer, the lookup and void limits, the seven results with the explanation string, and the Received-SPF and Authentication-Results header fields written and read."
 
 # `license` sits immediately after the name, before any value that could
@@ -29,7 +29,7 @@ category    = "networking"
 tags        = ["spf", "email", "rfc7208", "smtp", "authentication", "dns", "sender-policy-framework", "dmarc"]
 repository  = "https://github.com/novolang/spf-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.24.1"
+novo        = ">= 0.26.3"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.

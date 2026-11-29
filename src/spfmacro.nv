@@ -39,12 +39,6 @@ pub struct SpfMacroEnv
     // Seconds since the epoch: `%{t}`.
     now: Int
 
-fn is_digit(b: Int) -> Bool
-    b >= '0' and b <= '9'
-
-fn is_alpha(b: Int) -> Bool
-    b >= 'a' and b <= 'z' or b >= 'A' and b <= 'Z'
-
 fn is_letter(b: Int) -> Bool
     let l = b | 32
     l == 's' or l == 'l' or l == 'o' or l == 'd' or l == 'i' or l == 'p'
@@ -65,7 +59,7 @@ fn macro_end(spec: Str, at: Int) -> Int
     if at + 2 >= n or not is_letter(str.byte_at_or(spec, at + 2, 0))
         return -1
     var i = at + 3
-    while i < n and is_digit(str.byte_at_or(spec, i, 0))
+    while i < n and ascii.is_digit(str.byte_at_or(spec, i, 0))
         i += 1
     if i < n and (str.byte_at_or(spec, i, 0) | 32) == 'r'
         i += 1
@@ -103,7 +97,7 @@ pub fn check(spec: Str, explanation: Bool) -> Result<Unit, SpfError> []
                 return Err(SpfMacro(spec, "the letter `${str.from_byte(letter)}` is defined only in an explanation"))
             var digits = 0
             var j = i + 3
-            while str.byte_at_or(spec, i + 1, 0) == '{' and is_digit(str.byte_at_or(spec, j, 0))
+            while str.byte_at_or(spec, i + 1, 0) == '{' and ascii.is_digit(str.byte_at_or(spec, j, 0))
                 digits = digits * 10 + (str.byte_at_or(spec, j, 0) - '0')
                 j += 1
             if j > i + 3 and digits == 0
@@ -126,9 +120,9 @@ fn is_toplabel(label: Str) -> Bool
     var alpha = false
     for k in 0..n
         let b = str.byte_at_or(label, k, 0)
-        if is_alpha(b)
+        if ascii.is_alpha(b)
             alpha = true
-        elif not is_digit(b) and b != '-'
+        elif not ascii.is_digit(b) and b != '-'
             return false
     let first = str.byte_at_or(label, 0, 0)
     let last = str.byte_at_or(label, n - 1, 0)
@@ -174,7 +168,7 @@ pub fn url_escape(s: Str) -> Str []
     var parts: [Str] = []
     for k in 0..str.len(s)
         let b = str.byte_at_or(s, k, 0)
-        if is_alpha(b) or is_digit(b) or b == '-' or b == '.' or b == '_' or b == '~'
+        if ascii.is_alpha(b) or ascii.is_digit(b) or b == '-' or b == '.' or b == '_' or b == '~'
             parts = list.push(parts, str.from_byte(b))
         else
             parts = list.push(parts, percent(b))
@@ -315,7 +309,7 @@ pub fn expand_checked(spec: Str, ctx: SpfMacroEnv) -> Str []
                 let lower = letter | 32
                 var j = i + 3
                 var keep = 0
-                while is_digit(str.byte_at_or(spec, j, 0))
+                while ascii.is_digit(str.byte_at_or(spec, j, 0))
                     keep = keep * 10 + (str.byte_at_or(spec, j, 0) - '0')
                     j += 1
                 var reverse = false
